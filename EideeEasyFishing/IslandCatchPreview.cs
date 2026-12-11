@@ -5,15 +5,16 @@ namespace EideeEasyFishing
         Normal,
         Walnut,
         Trash,
-        Unavailable,
+        FarmhandWalnutDrop,
         NoOrdinaryCatch,
         HostWalnutDrop
     }
 
     internal static class IslandCatchPreview
     {
-        public static IslandCatchOutcome GetOutcomeWithoutWalnuts(bool isStardropPool)
-            => isStardropPool ? IslandCatchOutcome.NoOrdinaryCatch : IslandCatchOutcome.Normal;
+        public static IslandCatchOutcome GetOutcomeWithoutWalnuts(bool isStardropPool, bool poolWalnutCollected)
+            => !isStardropPool ? IslandCatchOutcome.Normal : poolWalnutCollected
+                ? IslandCatchOutcome.Trash : IslandCatchOutcome.NoOrdinaryCatch;
 
         // Mirrors the vanilla island getFish overrides without awarding or requesting any nuts.
         public static IslandCatchOutcome GetOutcome(bool isStardropPool, bool poolWalnutCollected,
@@ -23,13 +24,13 @@ namespace EideeEasyFishing
             {
                 if (poolWalnutCollected) return IslandCatchOutcome.Trash;
                 return multiplayer
-                    ? (isHost ? IslandCatchOutcome.HostWalnutDrop : IslandCatchOutcome.Unavailable)
+                    ? (isHost ? IslandCatchOutcome.HostWalnutDrop : IslandCatchOutcome.FarmhandWalnutDrop)
                     : IslandCatchOutcome.Walnut;
             }
 
             if (limitedNutsCollected < 5 && seededRoll < 0.15)
                 return multiplayer
-                    ? (isHost ? IslandCatchOutcome.HostWalnutDrop : IslandCatchOutcome.Unavailable)
+                    ? (isHost ? IslandCatchOutcome.HostWalnutDrop : IslandCatchOutcome.FarmhandWalnutDrop)
                     : IslandCatchOutcome.Walnut;
 
             return IslandCatchOutcome.Normal;

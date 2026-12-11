@@ -44,6 +44,7 @@ namespace EideeEasyFishing
         private bool _unavailable;
         private bool _noOrdinaryCatch;
         private bool _hostWalnutDrop;
+        private bool _farmhandWalnutDrop;
         private bool _pondPreview;
         private bool _pondEmpty;
         private int _pondFishCount;
@@ -74,6 +75,7 @@ namespace EideeEasyFishing
             _unavailable = false;
             _noOrdinaryCatch = false;
             _hostWalnutDrop = false;
+            _farmhandWalnutDrop = false;
             _pondPreview = false;
             _pondEmpty = false;
             _pondFishCount = 0;
@@ -124,15 +126,16 @@ namespace EideeEasyFishing
             if (_signature != signature)
             {
                 _signature = signature;
+                IslandWalnutDiagnostics.LogPrediction(_monitor, location, tile, islandOutcome);
                 _counts.Clear();
                 _legendaryIds.Clear();
                 _samples = 0;
                 _eligibleSamples = 0;
                 _target = target;
-                _unavailable = (pond != null ? !CanPreviewPond(location) : !CanSample(location, tile)) ||
-                               islandOutcome == IslandCatchOutcome.Unavailable;
+                _unavailable = pond != null ? !CanPreviewPond(location) : !CanSample(location, tile);
                 _noOrdinaryCatch = islandOutcome == IslandCatchOutcome.NoOrdinaryCatch;
                 _hostWalnutDrop = !_unavailable && islandOutcome == IslandCatchOutcome.HostWalnutDrop;
+                _farmhandWalnutDrop = !_unavailable && islandOutcome == IslandCatchOutcome.FarmhandWalnutDrop;
                 _pondPreview = !_unavailable && pond != null && islandOutcome == IslandCatchOutcome.Normal;
                 _pondFishCount = _pondPreview ? pond.FishCount : 0;
                 _pondEmpty = _pondPreview && _pondFishCount <= 0;
@@ -142,7 +145,7 @@ namespace EideeEasyFishing
                     _displayLegendaryIds.Clear();
                     _displaySamples = 0;
                 }
-                else if (_hostWalnutDrop)
+                else if (_hostWalnutDrop || _farmhandWalnutDrop)
                 {
                     // In multiplayer the game returns null (the rod catches trash) and requests
                     // a separate world drop. Preview both without firing a network event.
@@ -246,9 +249,9 @@ namespace EideeEasyFishing
 
             bool isPool = location is IslandSouthEast && (int)tile.X >= 18 && (int)tile.X <= 20 &&
                           (int)tile.Y >= 20 && (int)tile.Y <= 22;
-            if (!includeWalnuts)
-                return IslandCatchPreview.GetOutcomeWithoutWalnuts(isPool);
             bool poolCollected = location is IslandSouthEast southeast && southeast.fishedWalnut.Value;
+            if (!includeWalnuts)
+                return IslandCatchPreview.GetOutcomeWithoutWalnuts(isPool, poolCollected);
             Game1.player.team.limitedNutDrops.TryGetValue("IslandFishing", out int collected);
             double roll = Utility.CreateRandom(Game1.stats.DaysPlayed, Game1.stats.TimesFished,
                 Game1.uniqueIDForThisGame).NextDouble();
@@ -355,7 +358,7 @@ namespace EideeEasyFishing
                 // Sort legendary fish first, but keep every sampled item accessible by scrolling.
                 var sorted = _displayCounts.OrderByDescending(pair => _displayLegendaryIds.Contains(pair.Key))
                     .ThenByDescending(pair => pair.Value).ThenBy(pair => pair.Key).ToList();
-                int extraRows = (_hostWalnutDrop ? 1 : 0) + (_pondPreview && !_pondEmpty ? 1 : 0);
+                int extraRows = (_hostWalnutDrop ? 1 : 0) + (_farmhandWalnutDrop ? 2 : 0) + (_pondPreview && !_pondEmpty ? 1 : 0);
                 int rowsFit = Math.Max(1, (Game1.uiViewport.Height - 32) / lineHeight);
                 int visible = Math.Max(1, Math.Min(MaxVisibleCatchRows, rowsFit - 1 - extraRows));
                 if (sorted.Count > visible)
@@ -385,8 +388,11 @@ namespace EideeEasyFishing
                 _scrollOffset = 0;
             }
 
-            if (_hostWalnutDrop)
+            if (_hostWalnutDrop || _farmhandWalnutDrop)
                 lines.Add((PanelText.FitWithSuffix(_translations.Get("fish-chances.host-walnut-drop"), "",
+                    maxWidth - textInset - rightPadding, measure), null, textInset));
+            if (_farmhandWalnutDrop)
+                lines.Add((PanelText.FitWithSuffix(_translations.Get("fish-chances.farmhand-walnut-host-result"), "",
                     maxWidth - textInset - rightPadding, measure), null, textInset));
             if (_pondPreview && !_pondEmpty && !_unavailable)
                 lines.Add((PanelText.FitWithSuffix(_translations.Get("fish-chances.pond-count", new { count = _pondFishCount }), "",

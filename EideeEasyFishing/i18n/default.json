@@ -4,9 +4,8 @@
   "fish-chances.pond-title": "Fish pond preview",
   "fish-chances.pond-empty": "The pond has no fish",
   "fish-chances.pond-count": "{{count}} fish in pond",
-  "fish-chances.host-walnut-drop": "Expected extra walnut drop",
   "config.fish-chances.island-walnuts.name": "Predict Island Golden Walnuts",
-  "config.fish-chances.island-walnuts.description": "Include Ginger Island golden walnut outcomes in the panel. When disabled, percentages describe other catches conditional on not getting a walnut; this never changes the actual catch.",
+  "config.fish-chances.island-walnuts.description": "Include Ginger Island golden walnut outcomes in the panel. The Stardrop pool was tested in multiplayer; other island waters still need multiplayer testing. The host determines actual drops. When disabled, estimates exclude walnuts; this never changes the actual catch.",
   "fish-chances.no-ordinary-catch": "No other catch found",
   "config.show-catch-result.name": "Show Catch Result",
   "config.show-catch-result.description": "Show the fish name, final quality and perfect-catch status in a corner notification after a successful fishing minigame or skipped minigame.",
@@ -27,7 +26,6 @@
   "fish-chances.unavailable": "Unavailable here",
   "fish-chances.sampling": "Sampling {{percent}}%",
   "fish-chances.junk": "Trash",
-  "fish-chances.other": "Other",
   "message.config.reload": "[EideeEasyFishing] Config has been reloaded.",
   "message.mod.enabled": "[EideeEasyFishing] The mod is now enabled.",
   "message.mod.disabled": "[EideeEasyFishing] The mod is now disabled.",
@@ -93,5 +91,8 @@
   "config.progress-bar-increase-multiplier.name": "Progress Bar Increase Multiplier",
   "config.progress-bar-increase-multiplier.description": "This modifies how quickly the capture progress bar increases in the minigame.",
   "config.treasure-catch-speed-multiplier.name": "Treasure Catch Speed Multiplier",
-  "config.treasure-catch-speed-multiplier.description": "This is a multiplier for the speed at which treasure is caught in the minigame."
+  "config.treasure-catch-speed-multiplier.description": "This is a multiplier for the speed at which treasure is caught in the minigame.",
+  "message.auto-recast.stopped.initial-no-water": "[EideeEasyFishing] Auto recast did not start because the first cast did not land on fishable water.",
+  "fish-chances.host-walnut-drop": "Expected extra walnut drop",
+  "fish-chances.farmhand-walnut-host-result": "Actual drop decided by host"
 }

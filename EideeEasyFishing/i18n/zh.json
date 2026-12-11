@@ -4,9 +4,8 @@
   "fish-chances.pond-title": "鱼塘钓获预览",
   "fish-chances.pond-empty": "鱼塘里没有鱼",
   "fish-chances.pond-count": "池内剩余 {{count}} 条",
-  "fish-chances.host-walnut-drop": "预计额外掉落金核桃",
   "config.fish-chances.island-walnuts.name": "预测姜岛金核桃",
-  "config.fish-chances.island-walnuts.description": "在概率面板中预测姜岛金核桃。关闭时，显示未钓到金核桃的情况下其他钓获物的估算概率，不影响实际钓获。",
+  "config.fish-chances.island-walnuts.description": "在概率面板中预测姜岛金核桃。星之果实池塘已通过联机测试；姜岛其他水域的联机预测仍待测试，实际掉落由主机决定。关闭时估算不含核桃的钓获物；不会改变实际钓获。",
   "fish-chances.no-ordinary-catch": "未发现其他钓获物",
   "config.show-catch-result.name": "显示钓获结算提示",
   "config.show-catch-result.description": "钓鱼小游戏成功或跳过后，在屏幕角落显示鱼名、最终品质以及是否完美。",
@@ -93,5 +92,7 @@
   "fish-chances.unavailable": "此处暂不可用",
   "fish-chances.sampling": "采样中 {{percent}}%",
   "fish-chances.junk": "垃圾",
-  "fish-chances.other": "其他"
+  "message.auto-recast.stopped.initial-no-water": "[EideeEasyFishing] 首次抛竿没有落在可钓鱼的水域，自动连抛未启动。",
+  "fish-chances.host-walnut-drop": "预计额外掉落金核桃",
+  "fish-chances.farmhand-walnut-host-result": "实际掉落以主机为准"
 }

@@ -101,7 +101,11 @@ namespace EideeEasyFishing
         {
             I18n.Init(helper.Translation);
 
+            if (FairEndTimerField == null)
+                Monitor.Log("Fair auto recast is unavailable: FishingGame.gameEndTimer was not found.", LogLevel.Warn);
+
             _config = Helper.ReadConfig<ModConfig>();
+            IslandWalnutDiagnostics.Install(Monitor, () => _config, ModManifest.UniqueID);
             _keys = _config.Controls.ParseControls();
             _fishChancePanel = new FishChancePanel(helper.Translation, Monitor, () => _config);
 
@@ -919,6 +923,7 @@ namespace EideeEasyFishing
             // A failed or interrupted initial cast doesn't provide a safe position to replay.
             if (!_hasAutoRecastTarget)
             {
+                ShowAutoRecastNotice(Helper.Translation.Get("message.auto-recast.stopped.initial-no-water"));
                 ClearAutoRecast();
                 return;
             }

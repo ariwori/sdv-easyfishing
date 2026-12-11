@@ -1,12 +1,11 @@
-﻿{
+{
   "fish-chances.scroll-hint": "カーソル＋ホイール",
   "fish-chances.legendary": "伝説",
   "fish-chances.pond-title": "養魚池の釣果予測",
   "fish-chances.pond-empty": "池に魚がいません",
   "fish-chances.pond-count": "池の残り {{count}} 匹",
-  "fish-chances.host-walnut-drop": "金のクルミが追加で落ちる見込み",
   "config.fish-chances.island-walnuts.name": "ジンジャー島の金のクルミを予測",
-  "config.fish-chances.island-walnuts.description": "確率パネルに金のクルミの予測を表示します。無効時はクルミ以外が釣れる場合の推定確率を表示します。実際の釣果には影響しません。",
+  "config.fish-chances.island-walnuts.description": "ジンジャー島の金のクルミを予測します。スタードロップの池はマルチプレイで検証済みですが、島の他の水域は未検証です。実際のドロップはホスト側で決まります。無効時はクルミ以外の釣果を推定します。実際の釣果には影響しません。",
   "fish-chances.no-ordinary-catch": "ほかの釣果は見つかりません",
   "fish-chances.sampling": "サンプリング中 {{percent}}%",
   "config.show-catch-result.name": "釣果の通知を表示",
@@ -83,5 +82,17 @@
   "config.progress-bar-increase-multiplier.name": "進捗ゲージの増加速度倍率",
   "config.progress-bar-increase-multiplier.description": "ミニゲームでの捕獲進捗ゲージの増加速度にかかる倍率です。",
   "config.treasure-catch-speed-multiplier.name": "宝箱の釣り上げ速度倍率",
-  "config.treasure-catch-speed-multiplier.description": "ミニゲームでの宝箱を釣り上げる速さにかかる倍率です。"
+  "config.treasure-catch-speed-multiplier.description": "ミニゲームでの宝箱を釣り上げる速さにかかる倍率です。",
+  "message.auto-recast.stopped.initial-no-water": "[EideeEasyFishing] 最初のキャストが釣りのできる水域に届かなかったため、自動再キャストを開始しませんでした。",
+  "fish-chances.title": "釣果の予測確率",
+  "fish-chances.unavailable": "ここでは予測できません",
+  "fish-chances.junk": "ゴミ",
+  "config.fish-chances.name": "釣果の確率を表示",
+  "config.fish-chances.description": "ウキが水中にある間、釣果の推定確率を表示します。対応していない特殊な場所ではメッセージを表示します。",
+  "config.fish-chances.samples.name": "確率予測のサンプル数",
+  "config.fish-chances.samples.description": "1回のキャストにつき抽選をシミュレートする回数です。多いほど精度が上がりますが時間がかかります。",
+  "config.fish-chances.opacity.name": "確率パネルの不透明度",
+  "config.fish-chances.opacity.description": "釣果確率パネルの背景の不透明度です。",
+  "fish-chances.host-walnut-drop": "金のクルミが追加で落ちる見込み",
+  "fish-chances.farmhand-walnut-host-result": "実際のドロップはホスト側で決定"
 }
